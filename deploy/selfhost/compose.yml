@@ -208,7 +208,7 @@ services:
     networks: [data]
 
   redis:
-    image: redis:8@sha256:f245f4c83b84a9e9a0588da1c9456e579455310f0945d5db52cd2ba27f2000cc
+    image: redis:8@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
     # Sessions, rate limits and short caches carry a TTL and may be evicted;
     # GTC's tca:events stream, its dead-letter queue and the synced caches carry
     # none, so volatile-lru never drops them. AOF keeps them across restarts.
@@ -262,7 +262,7 @@ services:
     networks: [data, edge]
 
   meilisearch:
-    image: getmeili/meilisearch:v1.16@sha256:c0c45cb82a96221d7c855d1cc36ca04ff4b3ce6330fbd8df5ba82e86e632a053
+    image: getmeili/meilisearch:v1.58@sha256:cee0d2e31191594ff8e1651eb144aabd95b389a0bc3532327ecfb9ed91dffe7e
     environment:
       MEILI_MASTER_KEY: ${TRENOVA_MEILI_MASTER_KEY:?set TRENOVA_MEILI_MASTER_KEY in .env}
       MEILI_ENV: production
@@ -380,7 +380,7 @@ services:
   # for why each flag is there. Every route but /health needs the password in
   # .env, which the TMS sends.
   gotenberg:
-    image: gotenberg/gotenberg:8@sha256:13672f317b443c793e972b1bd2155ec62a3e7b6891b411e8196442cc053ee5f5
+    image: gotenberg/gotenberg:8@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
     command:
       - gotenberg
       - --chromium-disable-javascript=true
@@ -434,7 +434,7 @@ services:
   # worker reports extraction as not configured until it has one; see
   # "Upgrades" in docs/self-hosting/README.md for adding it.
   docling:
-    image: ghcr.io/docling-project/docling-serve-cpu:v1.36.0@sha256:225c8586e20d5d0fc6811a9e0e044fa602bcc4393f00389009bad42d6787b58f
+    image: ghcr.io/docling-project/docling-serve-cpu:v1.41.0@sha256:01150ae379e663bfd8667a499d056f0ec6464fc2952c5ca01f7af58216239453
     entrypoint: &docling-entrypoint
       - /bin/sh
       - -c
@@ -489,7 +489,7 @@ services:
   # docling_vlm_models volume, which you fill once (it cannot download).
   docling-gpu:
     profiles: [gpu]
-    image: ghcr.io/docling-project/docling-serve-cu128:v1.36.0@sha256:68f9c77470225a154622b7a05c2660a22ab74ac12ccf3efee1a92588d0213b41
+    image: ghcr.io/docling-project/docling-serve-cu128:v1.41.0@sha256:fbd03d5fe6a7a6ee2660a8c967610673ad9728fb9c454ced1743415a48c7138d
     entrypoint: *docling-entrypoint
     environment:
       <<: *docling-environment
@@ -523,7 +523,7 @@ services:
 
   docling-vlm:
     profiles: [gpu]
-    image: vllm/vllm-openai:v0.30.0@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+    image: vllm/vllm-openai:v0.34.0@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
     command:
       - --model=/models/granite-docling-258M
       - --served-model-name=ibm-granite/granite-docling-258M
@@ -575,7 +575,7 @@ services:
   # docs/self-hosting/README.md.
   clamav:
     profiles: [clamav]
-    image: clamav/clamav:1.4@sha256:8ad6197396974726c35d017e50aaaaf4b91745726a04faec8480c203edd98052
+    image: clamav/clamav:1.5@sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56
     # The image's default entrypoint needs root to chown the volume; this one
     # does not, and the clamav user owns everything it writes.
     entrypoint: ["/init-unprivileged"]
