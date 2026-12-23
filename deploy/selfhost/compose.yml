@@ -262,7 +262,7 @@ services:
     networks: [data, edge]
 
   meilisearch:
-    image: getmeili/meilisearch:v1.16@sha256:c0c45cb82a96221d7c855d1cc36ca04ff4b3ce6330fbd8df5ba82e86e632a053
+    image: getmeili/meilisearch:v1.60@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
     environment:
       MEILI_MASTER_KEY: ${TRENOVA_MEILI_MASTER_KEY:?set TRENOVA_MEILI_MASTER_KEY in .env}
       MEILI_ENV: production
@@ -380,7 +380,7 @@ services:
   # for why each flag is there. Every route but /health needs the password in
   # .env, which the TMS sends.
   gotenberg:
-    image: gotenberg/gotenberg:8@sha256:13672f317b443c793e972b1bd2155ec62a3e7b6891b411e8196442cc053ee5f5
+    image: gotenberg/gotenberg:9@sha256:bb1516dc41ef6cfdea4a38101db56613d21238c6e7bd4cc0066c054a83634c1d
     command:
       - gotenberg
       - --chromium-disable-javascript=true
@@ -434,7 +434,7 @@ services:
   # worker reports extraction as not configured until it has one; see
   # "Upgrades" in docs/self-hosting/README.md for adding it.
   docling:
-    image: ghcr.io/docling-project/docling-serve-cpu:v1.36.0@sha256:225c8586e20d5d0fc6811a9e0e044fa602bcc4393f00389009bad42d6787b58f
+    image: ghcr.io/docling-project/docling-serve-cpu:v1.43.0@sha256:1e16b2a58b0c54aece1b2fbed1f6fa6c9934d6b35222fd4678dd4f92aaecb731
     entrypoint: &docling-entrypoint
       - /bin/sh
       - -c
@@ -489,7 +489,7 @@ services:
   # docling_vlm_models volume, which you fill once (it cannot download).
   docling-gpu:
     profiles: [gpu]
-    image: ghcr.io/docling-project/docling-serve-cu128:v1.36.0@sha256:68f9c77470225a154622b7a05c2660a22ab74ac12ccf3efee1a92588d0213b41
+    image: ghcr.io/docling-project/docling-serve-cu128:v1.41.0@sha256:fbd03d5fe6a7a6ee2660a8c967610673ad9728fb9c454ced1743415a48c7138d
     entrypoint: *docling-entrypoint
     environment:
       <<: *docling-environment
@@ -523,7 +523,7 @@ services:
 
   docling-vlm:
     profiles: [gpu]
-    image: vllm/vllm-openai:v0.30.0@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+    image: vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
     command:
       - --model=/models/granite-docling-258M
       - --served-model-name=ibm-granite/granite-docling-258M
@@ -575,7 +575,7 @@ services:
   # docs/self-hosting/README.md.
   clamav:
     profiles: [clamav]
-    image: clamav/clamav:1.4@sha256:8ad6197396974726c35d017e50aaaaf4b91745726a04faec8480c203edd98052
+    image: clamav/clamav:1.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
     # The image's default entrypoint needs root to chown the volume; this one
     # does not, and the clamav user owns everything it writes.
     entrypoint: ["/init-unprivileged"]
