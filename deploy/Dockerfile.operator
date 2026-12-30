@@ -7,7 +7,7 @@
 #
 # The operator module is not in go.work: Helm and client-go would raise the
 # versions of dependencies it shares with the TMS in workspace builds.
-FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS source
+FROM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS source
 
 WORKDIR /build/services/operator
 # Never the shared build cache (docs/engineering/go-build-cache.md).
